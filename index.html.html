@@ -1,0 +1,935 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linkify Technologies LLP — Passive Telecom & Power Cable Solutions</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0B1F3A;
+    --teal: #00A8A8;
+    --teal-light: #00D4C8;
+    --orange: #FF6B35;
+    --white: #FFFFFF;
+    --off-white: #F0F4F8;
+    --gray: #8A9BB0;
+    --card-bg: #0F2847;
+    --border: rgba(0,168,168,0.2);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.2rem 4rem;
+    background: rgba(11,31,58,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800; font-size: 1.3rem;
+    color: var(--teal-light);
+    letter-spacing: 0.04em;
+    text-decoration: none;
+  }
+  .nav-logo span { color: var(--white); }
+  .nav-links { display: flex; gap: 2.5rem; list-style: none; }
+  .nav-links a {
+    text-decoration: none; color: var(--gray);
+    font-size: 0.88rem; font-weight: 500; letter-spacing: 0.03em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--teal-light); }
+  .nav-cta {
+    background: var(--teal); color: var(--navy);
+    padding: 0.55rem 1.4rem; border-radius: 4px;
+    font-weight: 700; font-size: 0.85rem; letter-spacing: 0.04em;
+    text-decoration: none; transition: background 0.2s, transform 0.15s;
+  }
+  .nav-cta:hover { background: var(--teal-light); transform: translateY(-1px); }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-bg {
+    position: absolute; inset: 0; z-index: 0;
+    background:
+      radial-gradient(ellipse 60% 70% at 80% 50%, rgba(0,168,168,0.12) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 50% at 10% 80%, rgba(255,107,53,0.07) 0%, transparent 60%);
+  }
+  .grid-pattern {
+    position: absolute; inset: 0; z-index: 0;
+    background-image:
+      linear-gradient(rgba(0,168,168,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,168,168,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+  }
+  .hero-content { position: relative; z-index: 1; }
+  .hero-tag {
+    display: inline-block;
+    background: rgba(0,168,168,0.12); border: 1px solid var(--teal);
+    color: var(--teal-light); padding: 0.35rem 0.9rem;
+    border-radius: 100px; font-size: 0.78rem; font-weight: 500;
+    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 1.5rem;
+  }
+  .hero-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.8rem, 5vw, 4.2rem);
+    font-weight: 800; line-height: 1.08;
+    margin-bottom: 1.5rem;
+  }
+  .hero-title .accent { color: var(--teal-light); }
+  .hero-title .accent2 { color: var(--orange); }
+  .hero-sub {
+    color: var(--gray); font-size: 1.05rem; line-height: 1.7;
+    max-width: 480px; margin-bottom: 2.5rem;
+  }
+  .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+  .btn-primary {
+    background: var(--teal); color: var(--navy);
+    padding: 0.85rem 2rem; border-radius: 6px;
+    font-weight: 700; font-size: 0.95rem;
+    text-decoration: none; transition: all 0.2s;
+    display: inline-flex; align-items: center; gap: 0.5rem;
+  }
+  .btn-primary:hover { background: var(--teal-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,168,168,0.3); }
+  .btn-secondary {
+    border: 1px solid var(--border); color: var(--white);
+    padding: 0.85rem 2rem; border-radius: 6px;
+    font-weight: 500; font-size: 0.95rem;
+    text-decoration: none; transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--teal); color: var(--teal-light); }
+
+  .hero-visual {
+    position: relative; z-index: 1;
+    display: flex; justify-content: center; align-items: center;
+  }
+  .hero-diagram {
+    width: 380px; height: 380px;
+    position: relative;
+  }
+  .diagram-center {
+    position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+    width: 120px; height: 120px; border-radius: 50%;
+    background: linear-gradient(135deg, var(--teal), var(--teal-light));
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    box-shadow: 0 0 60px rgba(0,168,168,0.4);
+    z-index: 2;
+  }
+  .diagram-center span {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 0.7rem;
+    color: var(--navy); text-align: center; letter-spacing: 0.05em; line-height: 1.3;
+  }
+  .orbit {
+    position: absolute; top: 50%; left: 50%;
+    border-radius: 50%; border: 1px dashed rgba(0,168,168,0.25);
+    transform: translate(-50%,-50%);
+    animation: spin linear infinite;
+  }
+  .orbit-1 { width: 200px; height: 200px; animation-duration: 20s; }
+  .orbit-2 { width: 300px; height: 300px; animation-duration: 32s; animation-direction: reverse; }
+  .orbit-3 { width: 380px; height: 380px; animation-duration: 48s; }
+  @keyframes spin { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
+
+  .orbit-node {
+    position: absolute; width: 52px; height: 52px; border-radius: 50%;
+    background: var(--card-bg); border: 1px solid var(--border);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 1.2rem;
+    animation: counter-spin linear infinite;
+  }
+  .orbit-1 .orbit-node { animation-duration: 20s; }
+  .orbit-2 .orbit-node { animation-duration: 32s; animation-direction: reverse; }
+  .orbit-3 .orbit-node { animation-duration: 48s; }
+  @keyframes counter-spin { from { transform: rotate(0deg); } to { transform: rotate(-360deg); } }
+
+  .n1 { top: -26px; left: calc(50% - 26px); }
+  .n2 { bottom: -26px; left: calc(50% - 26px); }
+  .n3 { top: -26px; left: calc(50% - 26px); }
+  .n4 { bottom: -26px; left: calc(50% - 26px); }
+  .n5 { top: -26px; left: calc(50% - 26px); }
+  .n6 { bottom: -26px; left: calc(50% - 26px); }
+  .orbit-node span { font-size: 0.5rem; color: var(--gray); text-align: center; margin-top: 2px; }
+
+  /* ── STATS ── */
+  .stats-bar {
+    background: var(--card-bg);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 2.5rem 4rem;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Syne', sans-serif;
+    font-size: 2.6rem; font-weight: 800;
+    color: var(--teal-light);
+    line-height: 1;
+  }
+  .stat-label { color: var(--gray); font-size: 0.85rem; margin-top: 0.4rem; letter-spacing: 0.04em; }
+
+  /* ── SECTIONS ── */
+  section { padding: 6rem 4rem; }
+  .section-tag {
+    display: inline-block;
+    color: var(--teal); font-size: 0.78rem; font-weight: 600;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    margin-bottom: 0.8rem;
+  }
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 3.5vw, 2.8rem);
+    font-weight: 800; line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .section-sub { color: var(--gray); font-size: 1rem; line-height: 1.7; max-width: 600px; }
+
+  /* ── ABOUT ── */
+  #about { background: var(--navy); }
+  .about-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    align-items: center; margin-top: 3.5rem;
+  }
+  .about-text p { color: var(--gray); line-height: 1.8; font-size: 1rem; margin-bottom: 1.2rem; }
+  .vision-mission { display: flex; flex-direction: column; gap: 1.5rem; }
+  .vm-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+  }
+  .vm-card h4 {
+    font-family: 'Syne', sans-serif; font-weight: 700;
+    color: var(--teal-light); font-size: 0.9rem;
+    letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.6rem;
+  }
+  .vm-card p { color: var(--gray); font-size: 0.92rem; line-height: 1.6; }
+
+  /* ── PRODUCTS ── */
+  #products { background: rgba(15,40,71,0.5); }
+  .products-intro { margin-bottom: 3rem; }
+  .product-cats {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 3rem;
+  }
+  .product-cat {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 2rem;
+    transition: border-color 0.3s, transform 0.3s, box-shadow 0.3s;
+    cursor: default;
+  }
+  .product-cat:hover {
+    border-color: var(--teal);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px rgba(0,168,168,0.12);
+  }
+  .cat-num {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 2.5rem;
+    color: rgba(0,168,168,0.15); line-height: 1; margin-bottom: 0.5rem;
+  }
+  .cat-title {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.1rem;
+    color: var(--white); margin-bottom: 1rem;
+  }
+  .cat-items { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+  .cat-items li {
+    color: var(--gray); font-size: 0.87rem;
+    display: flex; align-items: center; gap: 0.5rem;
+  }
+  .cat-items li::before {
+    content: ''; width: 5px; height: 5px; border-radius: 50%;
+    background: var(--teal); flex-shrink: 0;
+  }
+
+  /* Passive components */
+  .passive-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem;
+    margin-top: 1rem;
+  }
+  .passive-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 10px; padding: 1.4rem;
+    transition: all 0.25s;
+  }
+  .passive-card:hover { border-color: var(--teal); transform: translateY(-3px); }
+  .passive-icon { font-size: 1.5rem; margin-bottom: 0.7rem; }
+  .passive-card h4 {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.92rem;
+    color: var(--white); margin-bottom: 0.6rem;
+  }
+  .passive-card p { color: var(--gray); font-size: 0.83rem; line-height: 1.5; }
+
+  /* ── WHY ── */
+  #why { background: var(--navy); }
+  .why-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem;
+    margin-top: 3rem;
+  }
+  .why-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 2rem;
+    transition: all 0.3s;
+  }
+  .why-card:hover {
+    border-color: var(--teal);
+    box-shadow: 0 12px 32px rgba(0,168,168,0.1);
+    transform: translateY(-4px);
+  }
+  .why-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .why-card h3 {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1rem;
+    color: var(--white); margin-bottom: 0.6rem;
+  }
+  .why-card p { color: var(--gray); font-size: 0.88rem; line-height: 1.6; }
+
+  /* ── MARKETS ── */
+  #markets { background: rgba(15,40,71,0.5); }
+  .markets-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem;
+    margin-top: 3rem;
+  }
+  .market-card {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 12px; padding: 1.5rem;
+    display: flex; align-items: flex-start; gap: 1rem;
+    transition: all 0.25s;
+  }
+  .market-card:hover { border-color: var(--teal); transform: translateY(-3px); }
+  .market-num {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.5rem;
+    color: var(--teal); flex-shrink: 0; min-width: 28px;
+  }
+  .market-card h4 {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem;
+    margin-bottom: 0.3rem;
+  }
+  .market-card p { color: var(--gray); font-size: 0.83rem; }
+  .focus-note {
+    margin-top: 2rem;
+    background: rgba(0,168,168,0.08); border: 1px solid rgba(0,168,168,0.25);
+    border-radius: 10px; padding: 1.2rem 1.5rem;
+    display: flex; align-items: center; gap: 0.8rem;
+    color: var(--teal-light); font-size: 0.9rem;
+  }
+
+  /* ── ROADMAP ── */
+  #roadmap { background: var(--navy); }
+  .roadmap-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 0;
+    margin-top: 3.5rem; position: relative;
+  }
+  .roadmap-grid::before {
+    content: '';
+    position: absolute; top: 36px; left: 10%; right: 10%;
+    height: 2px; background: linear-gradient(90deg, var(--teal), var(--teal-light), var(--orange));
+    z-index: 0;
+  }
+  .phase {
+    background: var(--card-bg); border: 1px solid var(--border);
+    border-radius: 14px; padding: 1.8rem;
+    position: relative; z-index: 1;
+    margin: 0 0.6rem; transition: all 0.3s;
+  }
+  .phase:first-child { margin-left: 0; }
+  .phase:last-child { margin-right: 0; }
+  .phase:hover { border-color: var(--teal); transform: translateY(-4px); }
+  .phase-dot {
+    width: 20px; height: 20px; border-radius: 50%;
+    background: var(--teal); border: 3px solid var(--navy);
+    margin-bottom: 1.2rem;
+    box-shadow: 0 0 16px rgba(0,168,168,0.5);
+  }
+  .phase.active .phase-dot { background: var(--orange); box-shadow: 0 0 16px rgba(255,107,53,0.6); }
+  .phase-label {
+    font-family: 'Syne', sans-serif; font-size: 0.68rem;
+    font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--teal); margin-bottom: 0.3rem;
+  }
+  .phase.active .phase-label { color: var(--orange); }
+  .phase-title {
+    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+  }
+  .phase-period { color: var(--gray); font-size: 0.8rem; margin-bottom: 1rem; }
+  .phase-items { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; }
+  .phase-items li {
+    color: var(--gray); font-size: 0.84rem;
+    display: flex; align-items: flex-start; gap: 0.5rem;
+  }
+  .phase-items li::before {
+    content: '→'; color: var(--teal); flex-shrink: 0; font-size: 0.75rem; margin-top: 1px;
+  }
+  .active-badge {
+    position: absolute; top: -10px; right: 12px;
+    background: var(--orange); color: var(--white);
+    font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em;
+    text-transform: uppercase; padding: 0.2rem 0.6rem; border-radius: 100px;
+  }
+
+  /* ── CONTACT ── */
+  #contact {
+    background: linear-gradient(135deg, var(--card-bg) 0%, rgba(0,60,80,0.5) 100%);
+    border-top: 1px solid var(--border);
+  }
+  .contact-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem;
+    align-items: center; margin-top: 3rem;
+  }
+  .contact-info { display: flex; flex-direction: column; gap: 1.5rem; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .contact-icon {
+    width: 44px; height: 44px; border-radius: 10px;
+    background: rgba(0,168,168,0.12); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.1rem; flex-shrink: 0;
+  }
+  .contact-item h4 {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.78rem;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--gray); margin-bottom: 0.3rem;
+  }
+  .contact-item p, .contact-item a {
+    color: var(--white); font-size: 0.95rem;
+    text-decoration: none; line-height: 1.6;
+    transition: color 0.2s;
+  }
+  .contact-item a:hover { color: var(--teal-light); }
+
+  .contact-form-box {
+    background: rgba(11,31,58,0.6); border: 1px solid var(--border);
+    border-radius: 16px; padding: 2.5rem;
+  }
+  .contact-form-box h3 {
+    font-family: 'Syne', sans-serif; font-weight: 700; font-size: 1.2rem;
+    margin-bottom: 1.5rem;
+  }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label {
+    display: block; font-size: 0.8rem; font-weight: 500;
+    color: var(--gray); margin-bottom: 0.4rem; letter-spacing: 0.04em;
+  }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: 0.75rem 1rem;
+    background: rgba(255,255,255,0.04); border: 1px solid var(--border);
+    border-radius: 8px; color: var(--white); font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem; outline: none; resize: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus,
+  .form-group textarea:focus { border-color: var(--teal); }
+  .form-group input::placeholder,
+  .form-group textarea::placeholder { color: var(--gray); }
+  .form-submit {
+    width: 100%; padding: 0.9rem;
+    background: var(--teal); color: var(--navy);
+    border: none; border-radius: 8px; font-weight: 700; font-size: 0.95rem;
+    font-family: 'Syne', sans-serif; cursor: pointer; letter-spacing: 0.04em;
+    transition: all 0.2s;
+  }
+  .form-submit:hover { background: var(--teal-light); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #070F1E;
+    border-top: 1px solid var(--border);
+    padding: 3rem 4rem;
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 1.5rem;
+  }
+  .footer-logo {
+    font-family: 'Syne', sans-serif; font-weight: 800;
+    font-size: 1.2rem; color: var(--teal-light);
+  }
+  .footer-logo span { color: var(--white); }
+  .footer-tagline { color: var(--gray); font-size: 0.83rem; margin-top: 0.3rem; }
+  .footer-links { display: flex; gap: 1.5rem; }
+  .footer-links a { color: var(--gray); text-decoration: none; font-size: 0.85rem; transition: color 0.2s; }
+  .footer-links a:hover { color: var(--teal-light); }
+  .footer-copy { color: var(--gray); font-size: 0.78rem; }
+
+  /* ── ANIMATIONS ── */
+  .fade-up {
+    opacity: 0; transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .fade-up.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links, .nav-cta { display: none; }
+    #hero { grid-template-columns: 1fr; padding: 7rem 1.5rem 3rem; }
+    .hero-visual { display: none; }
+    .stats-bar { grid-template-columns: repeat(2, 1fr); padding: 2rem 1.5rem; }
+    section { padding: 4rem 1.5rem; }
+    .about-grid, .contact-grid { grid-template-columns: 1fr; gap: 2.5rem; }
+    .product-cats, .why-grid, .markets-grid { grid-template-columns: 1fr; }
+    .passive-grid { grid-template-columns: repeat(2, 1fr); }
+    .roadmap-grid { grid-template-columns: 1fr; gap: 1rem; }
+    .roadmap-grid::before { display: none; }
+    .phase { margin: 0; }
+    footer { flex-direction: column; align-items: flex-start; padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">LINKIFY<span> TECHNOLOGIES</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#products">Products</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#markets">Markets</a></li>
+    <li><a href="#roadmap">Roadmap</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Get In Touch</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-bg"></div>
+  <div class="grid-pattern"></div>
+  <div class="hero-content fade-up">
+    <div class="hero-tag">Passive Telecom & Power Cable Solutions</div>
+    <h1 class="hero-title">
+      Connecting<br>
+      <span class="accent">Infrastructure.</span><br>
+      Powering <span class="accent2">Progress.</span>
+    </h1>
+    <p class="hero-sub">
+      Linkify Technologies LLP — a new-generation trading company delivering certified optical fiber, OFC cables, power cables, and passive telecom components across India.
+    </p>
+    <div class="hero-btns">
+      <a href="#products" class="btn-primary">Explore Products →</a>
+      <a href="#contact" class="btn-secondary">Talk to Us</a>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-diagram">
+      <div class="orbit orbit-1">
+        <div class="orbit-node n1">🔌<span>OFC</span></div>
+        <div class="orbit-node n2">💡<span>Fiber</span></div>
+      </div>
+      <div class="orbit orbit-2">
+        <div class="orbit-node n3">⚡<span>Power</span></div>
+        <div class="orbit-node n4">🔧<span>Passive</span></div>
+      </div>
+      <div class="orbit orbit-3">
+        <div class="orbit-node n5">🌐<span>Telecom</span></div>
+        <div class="orbit-node n6">🏗️<span>Infra</span></div>
+      </div>
+      <div class="diagram-center"><span>LINKIFY<br>TECH</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-bar">
+  <div class="stat-item fade-up">
+    <div class="stat-num">2024</div>
+    <div class="stat-label">Year of Incorporation</div>
+  </div>
+  <div class="stat-item fade-up">
+    <div class="stat-num">200+</div>
+    <div class="stat-label">Products Identified</div>
+  </div>
+  <div class="stat-item fade-up">
+    <div class="stat-num">6</div>
+    <div class="stat-label">Target Segments</div>
+  </div>
+  <div class="stat-item fade-up">
+    <div class="stat-num">Ready</div>
+    <div class="stat-label">To Take First Order</div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-tag">About Us</div>
+  <h2 class="section-title">Freshly Launched.<br>Built to Deliver.</h2>
+  <div class="about-grid">
+    <div class="about-text fade-up">
+      <p>Linkify Technologies LLP is a newly registered trading company incorporated in 2024, focused on passive telecom products and power cabling solutions.</p>
+      <p>Though we are at the pre-revenue stage, our founding team brings deep industry knowledge and strong supplier connects — positioning us to be a nimble, credible partner for telecom operators, EPC contractors, and infrastructure developers.</p>
+      <p>We source exclusively from BIS, ISO & IEC certified manufacturers, ensuring every product meets the highest quality standards from day one.</p>
+    </div>
+    <div class="vision-mission fade-up">
+      <div class="vm-card">
+        <h4>🎯 Our Vision</h4>
+        <p>To become a trusted name in passive telecom and power cable distribution across India within 3 years of operations.</p>
+      </div>
+      <div class="vm-card">
+        <h4>🚀 Our Mission</h4>
+        <p>Build long-term client relationships by offering quality products, honest pricing, and founder-driven responsiveness from day one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="products-intro">
+    <div class="section-tag">Product Portfolio</div>
+    <h2 class="section-title">Three Core Product Categories</h2>
+    <p class="section-sub">Comprehensive range of passive telecom and power cable solutions for every infrastructure requirement.</p>
+  </div>
+
+  <div class="product-cats">
+    <div class="product-cat fade-up">
+      <div class="cat-num">01</div>
+      <div class="cat-title">Optical Fiber (OF)</div>
+      <ul class="cat-items">
+        <li>Single Mode Fiber (SMF)</li>
+        <li>Multi Mode Fiber (MMF)</li>
+        <li>G.652D / G.657A1 / G.657A2</li>
+        <li>OM2 / OM3 / OM4 / OM5 grades</li>
+        <li>Loose tube & Tight buffer</li>
+        <li>Indoor / Outdoor variants</li>
+      </ul>
+    </div>
+    <div class="product-cat fade-up">
+      <div class="cat-num">02</div>
+      <div class="cat-title">Optical Fiber Cable (OFC)</div>
+      <ul class="cat-items">
+        <li>ADSS (All Dielectric Self Supporting)</li>
+        <li>OPGW (Optical Ground Wire)</li>
+        <li>Armoured & Unarmoured</li>
+        <li>Direct Burial Cables</li>
+        <li>Duct / HDPE Blowing Cables</li>
+        <li>Aerial Bunched Cables</li>
+      </ul>
+    </div>
+    <div class="product-cat fade-up">
+      <div class="cat-num">03</div>
+      <div class="cat-title">Power Cables</div>
+      <ul class="cat-items">
+        <li>LT Power Cables (up to 1.1kV)</li>
+        <li>HT Power Cables (up to 33kV)</li>
+        <li>Instrumentation Cables</li>
+        <li>Control Cables</li>
+        <li>XLPE / PVC insulated</li>
+        <li>Armoured & Unarmoured types</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="section-tag" style="margin-top: 3rem; margin-bottom: 1rem;">Passive Telecom Components</div>
+  <h3 style="font-family: 'Syne', sans-serif; font-size: 1.4rem; font-weight: 700; margin-bottom: 0.5rem;">Complete Range of Passive Infrastructure Products</h3>
+  <div class="passive-grid">
+    <div class="passive-card fade-up">
+      <div class="passive-icon">🔌</div>
+      <h4>Fiber Optic Connectors</h4>
+      <p>SC, LC, FC, ST types · APC & UPC variants · Pre-polished & Field-assembly</p>
+    </div>
+    <div class="passive-card fade-up">
+      <div class="passive-icon">🔗</div>
+      <h4>Fiber Patch Cords</h4>
+      <p>Simplex & Duplex · Multi-mode & Single-mode · Custom length & color coding</p>
+    </div>
+    <div class="passive-card fade-up">
+      <div class="passive-icon">🔀</div>
+      <h4>Optical Splitters</h4>
+      <p>1:2 to 1:64 split ratios · PLC & FBT types · Blockless & Cassette format</p>
+    </div>
+    <div class="passive-card fade-up">
+      <div class="passive-icon">📦</div>
+      <h4>ODF & Splice Closure</h4>
+      <p>Wall mount / Rack mount ODF · Aerial & Underground closures · Gel-filled & Heat-shrink</p>
+    </div>
+    <div class="passive-card fade-up">
+      <div class="passive-icon">🏗️</div>
+      <h4>HDPE Duct Systems</h4>
+      <p>25mm to 110mm diameter · Single/Double wall corrugated · Micro-duct bundles</p>
+    </div>
+    <div class="passive-card fade-up">
+      <div class="passive-icon">🔧</div>
+      <h4>Cable Accessories</h4>
+      <p>Cable trays & raceways · Cable ties & cleats · GI conduits & junction boxes</p>
+    </div>
+  </div>
+
+  <!-- Special Cables note -->
+  <div style="margin-top: 1.5rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem; display: flex; gap: 1.5rem; flex-wrap: wrap; align-items: center;">
+    <div style="flex: 1; min-width: 200px;">
+      <div class="section-tag" style="margin: 0 0 0.4rem;">Also Available</div>
+      <strong style="font-family: 'Syne', sans-serif;">Special Cables & Assemblies</strong>
+    </div>
+    <div style="display: flex; gap: 1rem; flex-wrap: wrap;">
+      <span style="background: rgba(0,168,168,0.1); border: 1px solid var(--border); border-radius: 6px; padding: 0.4rem 0.9rem; font-size: 0.83rem; color: var(--gray);">Ethernet Cables</span>
+      <span style="background: rgba(0,168,168,0.1); border: 1px solid var(--border); border-radius: 6px; padding: 0.4rem 0.9rem; font-size: 0.83rem; color: var(--gray);">RF & Coaxial Cables</span>
+      <span style="background: rgba(0,168,168,0.1); border: 1px solid var(--border); border-radius: 6px; padding: 0.4rem 0.9rem; font-size: 0.83rem; color: var(--gray);">Specialized Cable Solutions</span>
+      <span style="background: rgba(0,168,168,0.1); border: 1px solid var(--border); border-radius: 6px; padding: 0.4rem 0.9rem; font-size: 0.83rem; color: var(--gray);">Cable Assemblies</span>
+    </div>
+  </div>
+</section>
+
+<!-- WHY LINKIFY -->
+<section id="why">
+  <div class="section-tag">Why Choose Us</div>
+  <h2 class="section-title">Why Choose Linkify?</h2>
+  <p class="section-sub">Six strong reasons why infrastructure builders and telecom operators choose us as their supply partner.</p>
+  <div class="why-grid">
+    <div class="why-card fade-up">
+      <div class="why-icon">✅</div>
+      <h3>Certified Sourcing</h3>
+      <p>Committed to sourcing only from BIS, ISO & IEC certified manufacturers — quality you can trust from the first delivery.</p>
+    </div>
+    <div class="why-card fade-up">
+      <div class="why-icon">🤝</div>
+      <h3>Founder-Led Service</h3>
+      <p>Direct founder involvement ensures accountability and fast decisions. No layers, no delays.</p>
+    </div>
+    <div class="why-card fade-up">
+      <div class="why-icon">🔧</div>
+      <h3>Technical Know-How</h3>
+      <p>Founding team with hands-on telecom infrastructure expertise — we speak your technical language.</p>
+    </div>
+    <div class="why-card fade-up">
+      <div class="why-icon">⚡</div>
+      <h3>Startup Agility</h3>
+      <p>No legacy overhead. We move fast, adapt to client needs, and deliver without the corporate lag.</p>
+    </div>
+    <div class="why-card fade-up">
+      <div class="why-icon">📋</div>
+      <h3>Flexible MOQ</h3>
+      <p>Pilot orders welcome — no minimum quantity pressure for first clients. Start small, scale confidently.</p>
+    </div>
+    <div class="why-card fade-up">
+      <div class="why-icon">🌱</div>
+      <h3>Growth Partnership</h3>
+      <p>Early clients get priority pricing & dedicated support as we grow together. Your success is ours.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MARKETS -->
+<section id="markets">
+  <div class="section-tag">Target Markets</div>
+  <h2 class="section-title">Built to Serve</h2>
+  <p class="section-sub">Six core segments where Linkify Technologies delivers the most value.</p>
+  <div class="markets-grid">
+    <div class="market-card fade-up">
+      <div class="market-num">01</div>
+      <div>
+        <h4>Telecom Operators</h4>
+        <p>BSNL, BBNL, private ISPs, TSPs</p>
+      </div>
+    </div>
+    <div class="market-card fade-up">
+      <div class="market-num">02</div>
+      <div>
+        <h4>EPC Contractors</h4>
+        <p>Turnkey network project companies</p>
+      </div>
+    </div>
+    <div class="market-card fade-up">
+      <div class="market-num">03</div>
+      <div>
+        <h4>Power Utilities</h4>
+        <p>DISCOMs, power grid projects</p>
+      </div>
+    </div>
+    <div class="market-card fade-up">
+      <div class="market-num">04</div>
+      <div>
+        <h4>Government Projects</h4>
+        <p>BharatNet, Smart City, Railways</p>
+      </div>
+    </div>
+    <div class="market-card fade-up">
+      <div class="market-num">05</div>
+      <div>
+        <h4>Data Centers</h4>
+        <p>Cloud/colocation facility builders</p>
+      </div>
+    </div>
+    <div class="market-card fade-up">
+      <div class="market-num">06</div>
+      <div>
+        <h4>Real Estate & Builders</h4>
+        <p>Structured cabling for buildings</p>
+      </div>
+    </div>
+  </div>
+  <div class="focus-note fade-up">
+    📍 <strong>Initial focus: Maharashtra & Gujarat</strong> — expanding nationally as operations scale.
+  </div>
+</section>
+
+<!-- ROADMAP -->
+<section id="roadmap">
+  <div class="section-tag">Growth Roadmap</div>
+  <h2 class="section-title">Our Journey: Launch to Market Leader</h2>
+  <div class="roadmap-grid">
+    <div class="phase active fade-up">
+      <span class="active-badge">Active</span>
+      <div class="phase-dot"></div>
+      <div class="phase-label">Phase 1</div>
+      <div class="phase-title">Foundation</div>
+      <div class="phase-period">2024 — Now</div>
+      <ul class="phase-items">
+        <li>Company registered</li>
+        <li>Product portfolio mapped</li>
+        <li>Supplier connects built</li>
+        <li>Website & branding ready</li>
+      </ul>
+    </div>
+    <div class="phase fade-up">
+      <div class="phase-dot"></div>
+      <div class="phase-label">Phase 2</div>
+      <div class="phase-title">First Revenue</div>
+      <div class="phase-period">2025 Q1–Q2</div>
+      <ul class="phase-items">
+        <li>Close first 3–5 clients</li>
+        <li>Execute pilot orders</li>
+        <li>Build track record</li>
+        <li>Collect testimonials</li>
+      </ul>
+    </div>
+    <div class="phase fade-up">
+      <div class="phase-dot"></div>
+      <div class="phase-label">Phase 3</div>
+      <div class="phase-title">Scale Up</div>
+      <div class="phase-period">2025 Q3–Q4</div>
+      <ul class="phase-items">
+        <li>Expand to 3+ states</li>
+        <li>Add power cable line</li>
+        <li>Grow to 20+ clients</li>
+        <li>Hire sales team</li>
+      </ul>
+    </div>
+    <div class="phase fade-up">
+      <div class="phase-dot"></div>
+      <div class="phase-label">Phase 4</div>
+      <div class="phase-title">Market Presence</div>
+      <div class="phase-period">2026 & Beyond</div>
+      <ul class="phase-items">
+        <li>Pan-India distribution</li>
+        <li>₹ Cr+ annual revenue</li>
+        <li>OEM partnerships</li>
+        <li>Brand recognition</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-tag">Get In Touch</div>
+  <h2 class="section-title">Let's Discuss Your<br>Project Requirements.</h2>
+  <p class="section-sub">We're ready to deliver. Reach out and a founder will respond personally.</p>
+  <div class="contact-grid">
+    <div class="contact-info fade-up">
+      <div class="contact-item">
+        <div class="contact-icon">📞</div>
+        <div>
+          <h4>Phone</h4>
+          <a href="tel:+919650300657">+91 9650300657</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📧</div>
+        <div>
+          <h4>Email</h4>
+          <a href="mailto:linkifytechnologies@gmail.com">linkifytechnologies@gmail.com</a>
+          <br>
+          <a href="mailto:linkify-tech@outlook.com">linkify-tech@outlook.com</a>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-icon">📍</div>
+        <div>
+          <h4>Office</h4>
+          <p>New Delhi, India</p>
+        </div>
+      </div>
+      <div style="margin-top: 1rem; background: var(--card-bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.5rem;">
+        <p style="font-family: 'Syne', sans-serif; font-weight: 700; font-size: 0.95rem; margin-bottom: 0.8rem;">We Supply</p>
+        <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+          <span style="background: rgba(0,168,168,0.1); border: 1px solid var(--border); border-radius: 6px; padding: 0.35rem 0.8rem; font-size: 0.8rem; color: var(--teal-light);">Optical Fiber & OFC</span>
+          <span style="background: rgba(0,168,168,0.1); border: 1px solid var(--border); border-radius: 6px; padding: 0.35rem 0.8rem; font-size: 0.8rem; color: var(--teal-light);">Power Cables</span>
+          <span style="background: rgba(0,168,168,0.1); border: 1px solid var(--border); border-radius: 6px; padding: 0.35rem 0.8rem; font-size: 0.8rem; color: var(--teal-light);">Passive Components</span>
+          <span style="background: rgba(0,168,168,0.1); border: 1px solid var(--border); border-radius: 6px; padding: 0.35rem 0.8rem; font-size: 0.8rem; color: var(--teal-light);">Nationwide Supply</span>
+        </div>
+      </div>
+    </div>
+    <div class="contact-form-box fade-up">
+      <h3>Send Us a Message</h3>
+      <div class="form-group">
+        <label>Your Name</label>
+        <input type="text" placeholder="Full name">
+      </div>
+      <div class="form-group">
+        <label>Email / Phone</label>
+        <input type="text" placeholder="email@company.com or +91 XXXXX XXXXX">
+      </div>
+      <div class="form-group">
+        <label>Company / Organization</label>
+        <input type="text" placeholder="Company name">
+      </div>
+      <div class="form-group">
+        <label>Message / Requirements</label>
+        <textarea rows="4" placeholder="Describe your project requirements or products of interest…"></textarea>
+      </div>
+      <button class="form-submit" onclick="alert('Thank you! We will contact you shortly.')">Send Message →</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>
+    <div class="footer-logo">LINKIFY<span> TECHNOLOGIES LLP</span></div>
+    <div class="footer-tagline">Connecting Infrastructure. Powering Progress.</div>
+  </div>
+  <div class="footer-links">
+    <a href="#about">About</a>
+    <a href="#products">Products</a>
+    <a href="#why">Why Us</a>
+    <a href="#markets">Markets</a>
+    <a href="#roadmap">Roadmap</a>
+    <a href="#contact">Contact</a>
+  </div>
+  <div class="footer-copy">© 2025 Linkify Technologies LLP. All rights reserved.</div>
+</footer>
+
+<script>
+  // Scroll fade-up
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.fade-up').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
